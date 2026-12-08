@@ -478,13 +478,15 @@
   const PER_PAGE = 18;
   const PLACEHOLDER_IMG = 'img/image-1786602664559.png';
 
-  // cats: [主カテゴリー, サブカテゴリー] — カテゴリーページ（index.html）の
-  // href="search-results.html?q=..." と完全一致させて絞り込みに使う
+  // cats: [大カテゴリー, 中カテゴリー, 小カテゴリー（あれば）]
+  //   大カテゴリーは index.html のカテゴリー検索プルダウンの value と一致させる。
+  //   中・小カテゴリー名もキーワード検索の対象になる。
+  // jan: JANコード（バーコード検索で完全一致させる。未登録の商品は省略）
   const products = [
     {name:'ふわふわ弾力泡の洗顔フォーム', badge:'洗顔料', sub:'ヒアルロン酸・コラーゲン（保湿成分）配合 ふんわり弾力泡でうるおいたっぷり泡洗顔', qty:'160g', img:PLACEHOLDER_IMG, cats:['化粧品','基礎化粧品']},
     {name:'保湿化粧水〈さっぱりタイプ〉', badge:'基礎化粧品', sub:'みずみずしい使用感の化粧水', qty:'200mL', img:PLACEHOLDER_IMG, cats:['化粧品','基礎化粧品']},
     {name:'うるおい乳液', badge:'基礎化粧品', sub:'肌になじむしっとり乳液', qty:'130mL', img:PLACEHOLDER_IMG, cats:['化粧品','基礎化粧品']},
-    {name:'ビタミンC＋酵素 クレンジングオイル', badge:'クレンジングオイル', sub:'3種のビタミンC誘導体＋3種の酵素配合のクレンジングオイル', qty:'400mL', img:'img/4513574045026_2114153a.jpg', cats:['化粧品','基礎化粧品']},
+    {name:'ビタミンC＋酵素 クレンジングオイル', badge:'クレンジングオイル', sub:'3種のビタミンC誘導体＋3種の酵素配合のクレンジングオイル', qty:'400mL', img:'img/4513574045026_2114153a.jpg', cats:['化粧品','基礎化粧品'], jan:'4513574045026'},
     {name:'コラーゲン配合美容液', badge:'基礎化粧品', sub:'肌にハリを与える美容液', qty:'30mL', img:PLACEHOLDER_IMG, cats:['化粧品','基礎化粧品']},
 
     {name:'落ちにくいリップティント', badge:'メイクアップ', sub:'色持ちの良いティントタイプ', qty:'5g', img:PLACEHOLDER_IMG, cats:['化粧品','メイクアップ']},
@@ -511,13 +513,13 @@
     {name:'在宅訪問調剤サービス', badge:'医療品・調剤', sub:'ご自宅までお薬をお届け', qty:'-', img:PLACEHOLDER_IMG, cats:['医薬品','医療品・調剤']},
     {name:'オンライン服薬指導', badge:'医療品・調剤', sub:'スマホで薬剤師に相談', qty:'-', img:PLACEHOLDER_IMG, cats:['医薬品','医療品・調剤']},
 
-    {name:'鼻呼吸が楽になる 鼻腔拡張テープ〈透明タイプ〉', badge:'鼻腔拡張テープ', sub:'いびきの軽減、睡眠中の鼻づまりに。薬剤不使用', qty:'-', img:'img/4971159022426_2185421a.jpg', cats:['衛生用品','衛生材料']},
-    {name:'TERUMO 電子体温計〈わき専用〉', badge:'体温計', sub:'予測検温で約10秒。丸ごと洗えて清潔に使えます（ET-P210WA）', qty:'-', img:'img/4987892164743_2185444a.jpg', cats:['衛生用品','衛生材料']},
+    {name:'鼻呼吸が楽になる 鼻腔拡張テープ〈透明タイプ〉', badge:'鼻腔拡張テープ', sub:'いびきの軽減、睡眠中の鼻づまりに。薬剤不使用', qty:'-', img:'img/4971159022426_2185421a.jpg', cats:['衛生用品','衛生材料'], jan:'4971159022426'},
+    {name:'TERUMO 電子体温計〈わき専用〉', badge:'体温計', sub:'予測検温で約10秒。丸ごと洗えて清潔に使えます（ET-P210WA）', qty:'-', img:'img/4987892164743_2185444a.jpg', cats:['衛生用品','衛生材料'], jan:'4987892164743'},
     {name:'長時間クールアイスまくら 一晩ひんやりタイプ', badge:'医療衛材', sub:'発熱などの寝苦...', qty:'1個', img:PLACEHOLDER_IMG, cats:['衛生用品','衛生材料']},
     {name:'伸縮布絆創膏〈20枚入〉', badge:'衛生材料', sub:'動きにフィットする伸縮タイプ', qty:'20枚', img:PLACEHOLDER_IMG, cats:['衛生用品','衛生材料']},
     {name:'立体マスク ふつうサイズ〈30枚入〉', badge:'衛生材料', sub:'3層構造の立体マスク', qty:'30枚', img:PLACEHOLDER_IMG, cats:['衛生用品','衛生材料']},
 
-    {name:'ボールタイプの衣料用洗剤', badge:'衣料用洗剤', sub:'必要な分だけムダなく洗える、洗濯機にポイっと入れるだけ', qty:'7個入（約7日分）', img:'img/4573674009793_2193013a.jpg', cats:['日用雑貨','家庭用消耗品']},
+    {name:'ボールタイプの衣料用洗剤', badge:'衣料用洗剤', sub:'必要な分だけムダなく洗える、洗濯機にポイっと入れるだけ', qty:'7個入（約7日分）', img:'img/4573674009793_2193013a.jpg', cats:['日用雑貨','家庭用消耗品'], jan:'4573674009793'},
     {name:'トイレットペーパー〈ダブル 4ロール〉', badge:'家庭用消耗品', sub:'やわらかタイプ', qty:'4ロール', img:PLACEHOLDER_IMG, cats:['日用雑貨','家庭用消耗品']},
     {name:'ボックスティッシュ〈5個パック〉', badge:'家庭用消耗品', sub:'保湿タイプ', qty:'5箱', img:PLACEHOLDER_IMG, cats:['日用雑貨','家庭用消耗品']},
     {name:'食器用洗剤〈詰め替え用〉', badge:'家庭用消耗品', sub:'油汚れをすっきり落とす', qty:'700mL', img:PLACEHOLDER_IMG, cats:['日用雑貨','家庭用消耗品']},
@@ -547,17 +549,20 @@
     {name:'ミネラルウォーター〈2L〉', badge:'日配品・飲料', sub:'軟水でやさしい飲み心地', qty:'2L', img:PLACEHOLDER_IMG, cats:['食品','日配品・飲料']},
     {name:'スナック菓子〈うすしお味〉', badge:'日配品・飲料', sub:'サクサク食感', qty:'60g', img:PLACEHOLDER_IMG, cats:['食品','日配品・飲料']},
 
-    {name:'マルチビタミン〈30日分〉', badge:'サプリメント', sub:'毎日の栄養補給に', qty:'30粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント']},
-    {name:'カルシウム＋ビタミンD', badge:'サプリメント', sub:'骨の健康をサポート', qty:'60粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント']},
-    {name:'鉄分・葉酸サプリ', badge:'サプリメント', sub:'女性にうれしい成分配合', qty:'60粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント']},
-    {name:'コンドロイチン＋グルコサミン', badge:'サプリメント', sub:'毎日の歩みをサポート', qty:'90粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント']},
-    {name:'乳酸菌サプリメント', badge:'サプリメント', sub:'おなかの環境をサポート', qty:'30粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント']},
+    {name:'マルチビタミン〈30日分〉', badge:'サプリメント', sub:'毎日の栄養補給に', qty:'30粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント','ビタミン類']},
+    {name:'カルシウム＋ビタミンD', badge:'サプリメント', sub:'骨の健康をサポート', qty:'60粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント','ミネラル類']},
+    {name:'鉄分・葉酸サプリ', badge:'サプリメント', sub:'女性にうれしい成分配合', qty:'60粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント','ミネラル類']},
+    {name:'コンドロイチン＋グルコサミン', badge:'サプリメント', sub:'毎日の歩みをサポート', qty:'90粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント','その他健康食品']},
+    {name:'乳酸菌サプリメント', badge:'サプリメント', sub:'おなかの環境をサポート', qty:'30粒', img:PLACEHOLDER_IMG, cats:['健康食品','サプリメント','その他健康食品']},
 
-    {name:'滋養強壮ドリンク', badge:'健康ドリンク', sub:'元気をサポートする栄養ドリンク', qty:'100mL×3本', img:PLACEHOLDER_IMG, cats:['健康食品','健康ドリンク']},
-    {name:'健康茶〈ブレンド〉', badge:'健康ドリンク', sub:'毎日飲みやすいブレンド茶', qty:'20袋', img:PLACEHOLDER_IMG, cats:['健康食品','健康ドリンク']},
-    {name:'難消化性デキストリン飲料', badge:'健康ドリンク', sub:'食物繊維をプラス', qty:'500mL', img:PLACEHOLDER_IMG, cats:['健康食品','健康ドリンク']},
-    {name:'コラーゲンドリンク', badge:'健康ドリンク', sub:'美容習慣にプラス1本', qty:'50mL×10本', img:PLACEHOLDER_IMG, cats:['健康食品','健康ドリンク']},
-    {name:'炭酸水〈プレーン〉', badge:'健康ドリンク', sub:'すっきりとした飲みごたえ', qty:'500mL', img:PLACEHOLDER_IMG, cats:['健康食品','健康ドリンク']}
+    {name:'難消化性デキストリン配合 ダイエットスティック', badge:'ダイエット', sub:'食事の糖や脂肪の吸収をおだやかに', qty:'30包', img:PLACEHOLDER_IMG, cats:['健康食品','ダイエット','ダイエット類']},
+    {name:'大麦若葉の青汁', badge:'青汁', sub:'毎日の野菜不足に', qty:'30包', img:PLACEHOLDER_IMG, cats:['健康食品','青汁','酵素・葉緑素類']},
+    {name:'ホエイプロテイン〈ココア味〉', badge:'プロテイン', sub:'運動後のたんぱく質補給に', qty:'1kg', img:PLACEHOLDER_IMG, cats:['健康食品','プロテイン','プロテイン類']},
+
+    {name:'滋養強壮ドリンク', badge:'健康飲料', sub:'元気をサポートする栄養ドリンク', qty:'100mL×3本', img:PLACEHOLDER_IMG, cats:['健康食品','健康飲料','健康飲料']},
+    {name:'健康茶〈ブレンド〉', badge:'健康飲料', sub:'毎日飲みやすいブレンド茶', qty:'20袋', img:PLACEHOLDER_IMG, cats:['健康食品','健康飲料','茶葉類']},
+    {name:'コラーゲンドリンク', badge:'健康飲料', sub:'美容習慣にプラス1本', qty:'50mL×10本', img:PLACEHOLDER_IMG, cats:['健康食品','健康飲料','健康飲料']},
+    {name:'炭酸水〈プレーン〉', badge:'健康飲料', sub:'すっきりとした飲みごたえ', qty:'500mL', img:PLACEHOLDER_IMG, cats:['健康食品','健康飲料','健康飲料']}
   ];
 
   const resultsList = document.getElementById('resultsList');
@@ -566,7 +571,6 @@
     const a = document.createElement('a');
     a.href = 'lp.html';
     a.className = 'pickup-card';
-    a.dataset.cats = p.cats.join(',');
     a.innerHTML =
       '<div class="pickup-image"><img src="' + p.img + '" alt="' + p.name + '"></div>' +
       '<div class="pickup-body">' +
@@ -580,24 +584,68 @@
 
   const cards = Array.from(document.querySelectorAll('#resultsList .pickup-card'));
 
-  const params = new URLSearchParams(window.location.search);
-  const keyword = (params.get('q') || params.get('barcode') || '').trim();
+  // SEARCH-LOGIC-START（scripts/tests/search.test.mjs がこの区間を取り出してテストする）
 
-  let matchedCards = cards;
-
-  if(keyword){
-    document.getElementById('resultsTitle').innerHTML = '「<span>' + keyword.replace(/[<>&]/g, '') + '</span>」の検索結果';
-
-    // カテゴリー名と完全一致する場合はカテゴリー絞り込み、それ以外は商品名・説明文のあいまい検索
-    const isCategory = products.some(function(p){ return p.cats.indexOf(keyword) !== -1; });
-
-    matchedCards = cards.filter(function(card){
-      if(isCategory){
-        return card.dataset.cats.split(',').indexOf(keyword) !== -1;
-      }
-      return card.textContent.toLowerCase().indexOf(keyword.toLowerCase()) !== -1;
-    });
+  // JANコードの入力から数字以外（ハイフン・空白など）を取り除く
+  function normalizeJan(value){
+    return String(value || '').replace(/\D/g, '');
   }
+
+  // 商品が検索条件に一致するか
+  //   cond.jan : JANコード。指定時は完全一致のみで判定する（バーコード検索）
+  //   cond.cat : 大カテゴリー。完全一致
+  //   cond.q   : キーワード。商品名・バッジ・説明・中/小カテゴリー名への部分一致
+  //   cat と q を両方指定した場合は and 検索
+  function matchesProduct(p, cond){
+    const jan = normalizeJan(cond.jan);
+    if(jan){
+      return normalizeJan(p.jan) === jan;
+    }
+
+    const cat = (cond.cat || '').trim();
+    if(cat && p.cats[0] !== cat){
+      return false;
+    }
+
+    const q = (cond.q || '').trim().toLowerCase();
+    if(q){
+      const haystack = [p.name, p.badge, p.sub].concat(p.cats.slice(1)).join('\n').toLowerCase();
+      if(haystack.indexOf(q) === -1){
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // SEARCH-LOGIC-END
+
+  const params = new URLSearchParams(window.location.search);
+  const cond = {
+    cat: (params.get('cat') || '').trim(),
+    q: (params.get('q') || '').trim(),
+    jan: normalizeJan(params.get('barcode'))
+  };
+
+  // 見出し（「健康食品」×「ビタミン」の検索結果 など）。入力値は textContent で挿入する
+  const titleTerms = cond.jan ? ['JANコード ' + cond.jan] : [cond.cat, cond.q].filter(Boolean);
+  if(titleTerms.length){
+    const title = document.getElementById('resultsTitle');
+    title.textContent = '';
+    titleTerms.forEach(function(term, i){
+      if(i > 0) title.appendChild(document.createTextNode('×'));
+      const span = document.createElement('span');
+      span.textContent = term;
+      title.appendChild(document.createTextNode('「'));
+      title.appendChild(span);
+      title.appendChild(document.createTextNode('」'));
+    });
+    title.appendChild(document.createTextNode('の検索結果'));
+  }
+
+  // cards は products と同じ順で生成している
+  const matchedCards = cards.filter(function(card, i){
+    return matchesProduct(products[i], cond);
+  });
 
   document.getElementById('resultsCount').textContent = matchedCards.length;
   document.getElementById('noResults').style.display = matchedCards.length === 0 ? 'block' : 'none';
