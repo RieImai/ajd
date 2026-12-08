@@ -547,37 +547,52 @@
     transform:translateY(-2px);
   }
 
+  /* カテゴリーカラーはトーンを落とした淡い色（PBサイトデザイン要望 11.30）
+     --cat-bg: 見出しの背景 / --cat-text: 見出しの文字・アイコン / --cat: 線のアクセント */
   .category-card{
     --cat:var(--navy);
-    --cat-text:#fff;
+    --cat-bg:var(--bg-soft);
+    --cat-text:var(--navy);
   }
 
-  .category-card.cat-medicine{--cat:#1E9650;}
-  .category-card.cat-hygiene{--cat:#1E6FD0;}
-  .category-card.cat-cosmetics{--cat:#E0518F;}
-  .category-card.cat-daily{--cat:#F5C400;--cat-text:#3A2F00;}
-  .category-card.cat-health{--cat:#F07818;}
-  .category-card.cat-food{--cat:#D9232E;}
+  .category-card.cat-medicine{--cat:#6FAE89;--cat-bg:#E4F1E9;--cat-text:#245C3D;}
+  .category-card.cat-hygiene{--cat:#7FA3CF;--cat-bg:#E4ECF6;--cat-text:#264C7A;}
+  .category-card.cat-cosmetics{--cat:#D995B3;--cat-bg:#F8E8EF;--cat-text:#8A3A5E;}
+  .category-card.cat-daily{--cat:#D2B95A;--cat-bg:#F8F1D8;--cat-text:#6B5612;}
+  .category-card.cat-health{--cat:#E1A577;--cat-bg:#FAEBDF;--cat-text:#8A4A1C;}
+  .category-card.cat-food{--cat:#D58A8E;--cat-bg:#F7E4E5;--cat-text:#8C2F35;}
 
   .category-card h3{
-    background:var(--cat);
+    background:var(--cat-bg);
+    border-bottom:2px solid var(--cat);
   }
 
   .category-card h3 a{
     display:flex;
     align-items:center;
-    gap:10px;
-    padding:16px 18px;
+    gap:12px;
+    padding:12px 18px;
     color:var(--cat-text);
     font-family:"Zen Maru Gothic",sans-serif;
     font-weight:700;
-    font-size:15px;
+    font-size:16px;
   }
 
+  /* 各カテゴリーのイメージアイコン（線画） */
   .category-card h3 a svg{
-    width:20px;height:20px;
+    width:40px;height:40px;
     stroke:var(--cat-text);
+    fill:none;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
     flex:none;
+  }
+
+  .category-card h3 a svg .tint{
+    fill:var(--cat);
+    fill-opacity:.45;
+    stroke:none;
   }
 
   .category-card > ul{
@@ -778,6 +793,44 @@
     .category-grid{grid-template-columns:1fr;}
     .pickup-list{grid-template-columns:repeat(2,1fr);}
   }
+
+  /* ---------- 角丸（PBサイトデザイン要望 11.30「枠：角を丸く」） ---------- */
+
+  :root{
+    --radius:12px;     /* パネル・カードなど大きな枠 */
+    --radius-sm:8px;   /* 入力欄・ボタン・内側の枠 */
+  }
+
+  .search-box,
+  .panel,
+  .pickup-card,
+  .category-card{
+    border-radius:var(--radius);
+  }
+
+  /* 見出しの背景色が角からはみ出さないようにする（カードに overflow:hidden を付けると小分類の一覧が切れるため） */
+  .category-card h3{
+    border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  }
+
+  .header-search,
+  .header-nav a,
+  .search-field,
+  .search-submit,
+  .pickup-image,
+  .sub-cats,
+  .footer-contact{
+    border-radius:var(--radius-sm);
+  }
+
+  .header-search,
+  .search-field{
+    overflow:hidden;
+  }
+
+  .pickup-badge{
+    border-radius:999px;
+  }
 </style>
 </head>
 <body>
@@ -976,7 +1029,7 @@
     <div class="category-grid">
       <div class="category-card cat-medicine">
         <h3><a href="search-results-24.html?q=医薬品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 22 22)"><path class="tint" d="M6 22a6 6 0 0 1 6-6h10v12H12a6 6 0 0 1-6-6Z"/><rect x="6" y="16" width="32" height="12" rx="6"/><path d="M22 16v12"/></g><circle cx="36" cy="36" r="6"/><path d="M31.8 40.2l8.4-8.4"/></svg>
           医薬品
         </a></h3>
         <ul>
@@ -1004,7 +1057,7 @@
 
       <div class="category-card cat-hygiene">
         <h3><a href="search-results-24.html?q=衛生用品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M12 18c4-2 8-3 12-3s8 1 12 3v10c-3 5-7 7-12 7s-9-2-12-7Z"/><path d="M12 18c4-2 8-3 12-3s8 1 12 3v10c-3 5-7 7-12 7s-9-2-12-7Z"/><path d="M15 22h18M15 26h18M17 30h14"/><path d="M12 19c-4-1-7 1-7 5s3 6 7 5M36 19c4-1 7 1 7 5s-3 6-7 5"/></svg>
           衛生用品
         </a></h3>
         <ul>
@@ -1023,7 +1076,7 @@
 
       <div class="category-card cat-cosmetics">
         <h3><a href="search-results-24.html?q=化粧品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M30 24h12v15a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3Z"/><path d="M5 12c0-4 4-6 10-6s10 2 10 6v13c0 9-4 15-10 15S5 34 5 25Z"/><path d="M9 18c1-1 3-1 4 0M17 18c1-1 3-1 4 0M15 22v4M12 31c2 1.5 4 1.5 6 0"/><rect x="30" y="20" width="12" height="22" rx="3"/><path d="M33 20v-4h6v4M34.5 16v-4h3v4"/></svg>
           化粧品
         </a></h3>
         <ul>
@@ -1044,7 +1097,7 @@
 
       <div class="category-card cat-daily">
         <h3><a href="search-results-24.html?q=日用品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M5 30h38v5a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6Z"/><rect x="5" y="17" width="38" height="24" rx="6"/><rect x="15" y="20" width="18" height="8" rx="4"/><path d="M20 24c-2-5 0-10 4-14 1 3 4 4 6 7 1 2.5 0 4.5-1 7"/></svg>
           日用品
         </a></h3>
         <ul>
@@ -1067,7 +1120,7 @@
 
       <div class="category-card cat-health">
         <h3><a href="search-results-24.html?q=健康食品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-15 0 10-6 15-15 15Z"/><path d="M5 21c3-3 6-6 11-11"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M16 20h16l-2.1 19.4a2 2 0 0 1-2 1.6h-7.8a2 2 0 0 1-2-1.6Z"/><path d="M12 10h22l-3.2 30.3A3 3 0 0 1 27.8 43h-7.6a3 3 0 0 1-3-2.7Z"/><path d="M15.8 20h16.4"/><path d="M33 15c1-6 6-9 11-9 0 6-4 10-10 10M34.5 14.5c2.5-3 5-5 7.5-6"/></svg>
           健康食品
         </a></h3>
         <ul>
@@ -1113,7 +1166,7 @@
 
       <div class="category-card cat-food">
         <h3><a href="search-results-24.html?q=食品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16a8 8 0 0 1-16 0Z"/><path d="M8 10V5a4 4 0 0 1 8 0v5"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M6 22h36l-4 18a3 3 0 0 1-3 2.4H13a3 3 0 0 1-3-2.4Z"/><path d="M6 22h36l-4 18a3 3 0 0 1-3 2.4H13a3 3 0 0 1-3-2.4Z"/><path d="M18 28v8M24 28v8M30 28v8"/><path d="M14 22l6-15a2.5 2.5 0 0 1 4.6 1.9L19.5 22M30 22v-8l2-2V8h4v4l2 2v8M9 22c0-4 2-7 6-8"/></svg>
           食品
         </a></h3>
         <ul>

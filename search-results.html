@@ -421,6 +421,34 @@
     .header-search input{width:auto;flex:1;}
     .pickup-list{grid-template-columns:1fr;}
   }
+
+  /* ---------- 角丸（PBサイトデザイン要望 11.30「枠：角を丸く」） ---------- */
+
+  :root{
+    --radius:12px;     /* カードなど大きな枠 */
+    --radius-sm:8px;   /* 入力欄・ボタン・内側の枠 */
+  }
+
+  .pickup-card,
+  .no-results{
+    border-radius:var(--radius);
+  }
+
+  .header-search,
+  .header-nav a,
+  .pickup-image,
+  .pagination button,
+  .footer-contact{
+    border-radius:var(--radius-sm);
+  }
+
+  .header-search{
+    overflow:hidden;
+  }
+
+  .pickup-badge{
+    border-radius:999px;
+  }
 </style>
 </head>
 <body>
