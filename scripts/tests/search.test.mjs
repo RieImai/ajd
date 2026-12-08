@@ -1,0 +1,85 @@
+// search-results.html の検索ロジック（matchesProduct）のテスト
+// 実行: node --test "scripts/tests/*.test.mjs"
+//
+// 本番は HTML ごと暗号化して配信するため、ロジックを外部 JS に切り出さず
+// HTML 内のマーカー区間を取り出して評価している。
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const HTML_PATH = path.join(__dirname, '..', '..', 'search-results.html')
+
+async function loadSearchLogic() {
+  const html = await readFile(HTML_PATH, 'utf8')
+  // マーカー行の残り（注記）は読み飛ばし、次の行から END マーカーまでを取り出す
+  const m = html.match(/\/\/ SEARCH-LOGIC-START[^\n]*\n([\s\S]*?)\/\/ SEARCH-LOGIC-END/)
+  assert.ok(m, 'search-results.html に SEARCH-LOGIC-START / END のマーカーがありません')
+  return new Function(m[1] + '\nreturn { matchesProduct, normalizeJan };')()
+}
+
+const supplement = {
+  name: 'マルチビタミン〈30日分〉', badge: 'サプリメント', sub: '毎日の栄養補給に',
+  cats: ['健康食品', 'サプリメント', 'ビタミン類'],
+}
+const tea = {
+  name: '健康茶〈ブレンド〉', badge: '健康飲料', sub: '毎日飲みやすいブレンド茶',
+  cats: ['健康食品', '健康飲料', '茶葉類'],
+}
+const detergent = {
+  name: 'ボールタイプの衣料用洗剤', badge: '衣料用洗剤', sub: '洗濯機にポイっと入れるだけ',
+  cats: ['日用雑貨', '家庭用消耗品'], jan: '4573674009793',
+}
+
+test('条件なしは全件一致', async () => {
+  const { matchesProduct } = await loadSearchLogic()
+  assert.equal(matchesProduct(supplement, {}), true)
+})
+
+test('カテゴリーのみ: 大カテゴリーで絞り込む', async () => {
+  const { matchesProduct } = await loadSearchLogic()
+  assert.equal(matchesProduct(supplement, { cat: '健康食品' }), true)
+  assert.equal(matchesProduct(detergent, { cat: '健康食品' }), false)
+})
+
+test('カテゴリーとキーワードは and 検索', async () => {
+  const { matchesProduct } = await loadSearchLogic()
+  assert.equal(matchesProduct(supplement, { cat: '健康食品', q: 'ビタミン' }), true)
+  // キーワードは一致するがカテゴリーが違う
+  assert.equal(matchesProduct(supplement, { cat: '日用雑貨', q: 'ビタミン' }), false)
+  // カテゴリーは一致するがキーワードが違う
+  assert.equal(matchesProduct(tea, { cat: '健康食品', q: 'ビタミン' }), false)
+})
+
+test('キーワードは中分類名・小分類名にも一致する', async () => {
+  const { matchesProduct } = await loadSearchLogic()
+  // 「茶葉類」は商品名・説明には無く、小分類名にだけある
+  assert.equal(matchesProduct(tea, { q: '茶葉類' }), true)
+  // 「家庭用消耗品」は中分類名にだけある
+  assert.equal(matchesProduct(detergent, { q: '消耗品' }), true)
+  assert.equal(matchesProduct(supplement, { q: '茶葉類' }), false)
+})
+
+test('キーワードは前後の空白を無視し、英字の大文字小文字を区別しない', async () => {
+  const { matchesProduct } = await loadSearchLogic()
+  const p = { name: 'Silky Smooth Treatment', badge: '', sub: '', cats: ['化粧品', 'ヘアケア'] }
+  assert.equal(matchesProduct(p, { q: '  silky ' }), true)
+})
+
+test('JANコードは完全一致で検索し、ハイフン・空白は無視する', async () => {
+  const { matchesProduct } = await loadSearchLogic()
+  assert.equal(matchesProduct(detergent, { jan: '4573674009793' }), true)
+  assert.equal(matchesProduct(detergent, { jan: '4573-6740-09793 ' }), true)
+  // 部分一致はしない
+  assert.equal(matchesProduct(detergent, { jan: '457367' }), false)
+  // JAN 未登録の商品は一致しない
+  assert.equal(matchesProduct(supplement, { jan: '4573674009793' }), false)
+})
+
+test('normalizeJan は数字以外を取り除く', async () => {
+  const { normalizeJan } = await loadSearchLogic()
+  assert.equal(normalizeJan(' 4573-6740 09793 '), '4573674009793')
+  assert.equal(normalizeJan(''), '')
+})

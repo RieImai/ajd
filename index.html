@@ -161,22 +161,87 @@
     box-shadow:var(--shadow);
     padding:24px;
     display:flex;
-    flex-wrap:wrap;
-    align-items:flex-end;
+    flex-direction:column;
     gap:20px;
   }
 
+  /* 1行目: カテゴリー × キーワード（and 検索）、2行目: バーコード（JANコード）検索。
+     2行目は1行目のキーワード欄・検索ボタンの位置に揃える */
+  .search-line{
+    display:grid;
+    grid-template-columns:1fr 1fr auto;
+    align-items:end;
+    gap:20px;
+  }
+
+  .search-line--barcode .search-row{
+    grid-column:2;
+  }
+
   .search-row{
-    flex:1 1 320px;
+    min-width:0;
     display:flex;
     flex-direction:column;
     gap:8px;
+  }
+
+  .search-label-line{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
   }
 
   .search-label{
     font-size:13px;
     font-weight:700;
     color:var(--navy);
+  }
+
+  .search-anchor{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--navy);
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+  .search-anchor:hover{
+    color:var(--navy-deep);
+    text-decoration:none;
+  }
+
+  .search-anchor svg{width:12px;height:12px;stroke:currentColor;flex:none;}
+
+  .search-field select{
+    flex:1;
+    min-width:0;
+    appearance:none;
+    -webkit-appearance:none;
+    border:none;
+    outline:none;
+    padding:12px 40px 12px 14px;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--black);
+    background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1F8C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px 16px;
+    cursor:pointer;
+  }
+
+  /* 未選択（「カテゴリーを選択」）の間はプレースホルダーと同じ色にする */
+  .search-field select:has(option[value=""]:checked){
+    color:#9AA0AA;
+  }
+
+  .search-field select option{
+    color:var(--black);
+  }
+
+  .search-field:focus-within{
+    border-color:var(--navy);
   }
 
   .search-field{
@@ -440,6 +505,8 @@
 
   .categories{
     padding:64px 0;
+    /* アンカーリンクで移動したとき、固定ヘッダーに見出しが隠れないようにする */
+    scroll-margin-top:72px;
   }
 
   .categories > .wrap > h2{
@@ -513,11 +580,11 @@
     flex:none;
   }
 
-  .category-card ul{
+  .category-card > ul{
     padding:16px 18px;
   }
 
-  .category-card li + li{
+  .category-card > ul > li + li{
     margin-top:12px;
     padding-top:12px;
     border-top:1px solid var(--line);
@@ -540,6 +607,105 @@
     font-weight:700;
     color:var(--black);
     margin-bottom:2px;
+  }
+
+  /* 中カテゴリー → 小カテゴリー（カーソルを合わせると小カテゴリーの一覧を表示） */
+  .category-card{
+    position:relative;
+  }
+
+  .category-card:hover,
+  .category-card:focus-within{
+    z-index:2;
+  }
+
+  .has-sub{
+    position:relative;
+  }
+
+  .category-card .has-sub > a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  .has-sub > a strong{
+    margin-bottom:0;
+  }
+
+  .has-sub > a::after{
+    content:"";
+    width:7px;height:7px;
+    border-right:2px solid var(--gray);
+    border-bottom:2px solid var(--gray);
+    transform:translateY(-2px) rotate(45deg);
+    flex:none;
+  }
+
+  .sub-cats{
+    display:none;
+    position:absolute;
+    left:-8px;
+    right:-8px;
+    top:100%;
+    z-index:3;
+    margin-top:6px;
+    padding:6px 0;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-top:3px solid var(--cat);
+    box-shadow:0 10px 24px rgba(11,31,140,.16);
+  }
+
+  .has-sub:hover > .sub-cats,
+  .has-sub:focus-within > .sub-cats{
+    display:block;
+  }
+
+  /* 一覧へカーソルを移す間に閉じないよう、項目と一覧の隙間を覆う */
+  .sub-cats::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;
+    top:-12px;
+    height:12px;
+  }
+
+  .category-card .sub-cats a{
+    display:block;
+    padding:7px 14px;
+    font-size:13px;
+    color:var(--black);
+  }
+
+  .category-card .sub-cats a:hover,
+  .category-card .sub-cats a:focus-visible{
+    background:var(--bg-soft);
+    color:var(--navy);
+  }
+
+  /* ホバーできない端末（タッチ操作）では小カテゴリーを常に表示する */
+  @media (hover:none){
+    .sub-cats,
+    .has-sub:hover > .sub-cats,
+    .has-sub:focus-within > .sub-cats{
+      display:flex;
+      flex-wrap:wrap;
+      gap:4px 6px;
+      position:static;
+      margin-top:8px;
+      padding:0;
+      border:none;
+      box-shadow:none;
+    }
+    .sub-cats::before{display:none;}
+    .has-sub > a::after{display:none;}
+    .category-card .sub-cats a{
+      padding:4px 10px;
+      font-size:12px;
+      background:var(--bg-soft);
+    }
   }
 
   /* ---------- FOOTER ---------- */
@@ -597,6 +763,13 @@
     .category-grid{grid-template-columns:repeat(2,1fr);}
   }
 
+  @media (max-width:760px){
+    .search-line{grid-template-columns:1fr;}
+    .search-line--barcode .search-row{grid-column:auto;}
+    .search-line--barcode{padding-top:20px;border-top:1px solid var(--line);}
+    .search-submit{justify-content:center;}
+  }
+
   @media (max-width:640px){
     .header-inner{flex-direction:column;align-items:flex-start;gap:14px;}
     .header-right{width:100%;justify-content:space-between;}
@@ -638,33 +811,67 @@
 
 <section class="search-area">
   <div class="wrap">
-    <form class="search-box" action="search-results-1.html" method="get">
-      <div class="search-row">
-        <span class="search-label">バーコード検索</span>
-        <div class="search-field">
-          <input type="text" name="barcode" placeholder="バーコード番号を入力">
-          <button type="button" class="camera-btn" aria-label="カメラでバーコードを読み取る" onclick="alert('カメラを起動します（実装予定）');">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/>
-              <circle cx="12" cy="13.5" r="3.3"/>
-            </svg>
-          </button>
+    <div class="search-box">
+      <!-- カテゴリーとキーワードの and 検索 -->
+      <form class="search-line" action="search-results.html" method="get">
+        <div class="search-row">
+          <div class="search-label-line">
+            <label class="search-label" for="searchCat">カテゴリー検索</label>
+            <a class="search-anchor" href="#categories">カテゴリーから探す
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+          </div>
+          <div class="search-field">
+            <!-- value は search-results.html の商品データの大カテゴリー名と一致させる -->
+            <select id="searchCat" name="cat">
+              <option value="">カテゴリーを選択</option>
+              <option value="医薬品">医薬品</option>
+              <option value="衛生用品">衛生用品</option>
+              <option value="化粧品">化粧品</option>
+              <option value="日用雑貨">日用品</option>
+              <option value="健康食品">健康食品</option>
+              <option value="食品">食品</option>
+            </select>
+          </div>
         </div>
-      </div>
-      <div class="search-row">
-        <span class="search-label">キーワード検索</span>
-        <div class="search-field">
-          <input type="text" name="q" placeholder="商品名・カテゴリなどを入力">
+        <div class="search-row">
+          <label class="search-label" for="searchQ">キーワード検索</label>
+          <div class="search-field">
+            <input type="text" id="searchQ" name="q" placeholder="商品名・カテゴリなどを入力">
+          </div>
         </div>
-      </div>
-      <button type="submit" class="search-submit" formaction="search-results.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        検索する
-      </button>
-    </form>
+        <button type="submit" class="search-submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          検索する
+        </button>
+      </form>
+
+      <!-- バーコード（JANコード）検索 -->
+      <form class="search-line search-line--barcode" action="search-results.html" method="get">
+        <div class="search-row">
+          <label class="search-label" for="searchBarcode">バーコード検索</label>
+          <div class="search-field">
+            <input type="text" id="searchBarcode" name="barcode" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="JANコード（8桁・13桁）を入力">
+            <button type="button" class="camera-btn" aria-label="カメラでバーコードを読み取る" onclick="alert('カメラを起動します（実装予定）');">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/>
+                <circle cx="12" cy="13.5" r="3.3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="search-submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          検索する
+        </button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -763,7 +970,7 @@
 
 </div>
 
-<section class="categories">
+<section class="categories" id="categories">
   <div class="wrap">
     <h2>カテゴリーから探す</h2>
     <div class="category-grid">
@@ -818,8 +1025,43 @@
           健康食品・サプリメント
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=サプリメント"><strong>サプリメント</strong>ビタミン剤、栄養補助食品</a></li>
-          <li><a href="search-results-24.html?q=健康ドリンク"><strong>健康ドリンク</strong>栄養ドリンク、健康茶、ダイエット食品</a></li>
+          <li class="has-sub">
+            <a href="search-results-24.html?q=ダイエット"><strong>ダイエット</strong></a>
+            <ul class="sub-cats">
+              <li><a href="search-results-24.html?q=ダイエット類">ダイエット類</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="search-results-24.html?q=青汁"><strong>青汁</strong></a>
+            <ul class="sub-cats">
+              <li><a href="search-results-24.html?q=酵素・葉緑素類">酵素・葉緑素類</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="search-results-24.html?q=サプリメント"><strong>サプリメント</strong></a>
+            <ul class="sub-cats">
+              <li><a href="search-results-24.html?q=エキス類">エキス類</a></li>
+              <li><a href="search-results-24.html?q=ダイエット類">ダイエット類</a></li>
+              <li><a href="search-results-24.html?q=ビタミン類">ビタミン類</a></li>
+              <li><a href="search-results-24.html?q=ミネラル類">ミネラル類</a></li>
+              <li><a href="search-results-24.html?q=健康食品">健康食品</a></li>
+              <li><a href="search-results-24.html?q=酵素・葉緑素類">酵素・葉緑素類</a></li>
+              <li><a href="search-results-24.html?q=その他健康食品">その他健康食品</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="search-results-24.html?q=プロテイン"><strong>プロテイン</strong></a>
+            <ul class="sub-cats">
+              <li><a href="search-results-24.html?q=プロテイン類">プロテイン類</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="search-results-24.html?q=健康飲料"><strong>健康飲料</strong></a>
+            <ul class="sub-cats">
+              <li><a href="search-results-24.html?q=健康飲料">健康飲料</a></li>
+              <li><a href="search-results-24.html?q=茶葉類">茶葉類</a></li>
+            </ul>
+          </li>
         </ul>
       </div>
 
