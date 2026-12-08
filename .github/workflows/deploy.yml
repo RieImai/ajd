@@ -10,12 +10,20 @@ permissions:
   pages: write
   id-token: write
 
+# デプロイが同時に走らないようにする（実行中のデプロイは途中で止めない）
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  # ビルドとデプロイを別ジョブに分ける。
+  # 同じジョブ内で upload 直後に deploy すると、アーティファクトの一覧への反映が
+  # 間に合わず "No artifacts named ..." で失敗することがあるため
+  # （https://github.com/actions/deploy-pages/issues/451）。
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,9 +38,27 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      # 再実行(Re-run)のたびに同名のアーティファクトが溜まり、deploy-pages が
+      # "Multiple artifacts named ..." で失敗するのを防ぐため、名前に試行回数を含める
+      - name: アーティファクト名を決める
+        id: artifact
+        run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.artifact.outputs.name }}
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # 名前は build ジョブから受け取る。「失敗したジョブのみ再実行」では build が
+      # 再実行されず run_attempt だけが増えるため、ここで組み立て直すと食い違う
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
