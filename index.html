@@ -547,46 +547,62 @@
     transform:translateY(-2px);
   }
 
+  /* カテゴリーカラーはトーンを落とした淡い色（PBサイトデザイン要望 11.30）
+     --cat-bg: 見出しの背景 / --cat-text: 見出しの文字・アイコン / --cat: 線のアクセント */
   .category-card{
     --cat:var(--navy);
-    --cat-text:#fff;
+    --cat-bg:var(--bg-soft);
+    --cat-text:var(--navy);
   }
 
-  .category-card.cat-medicine{--cat:#1E9650;}
-  .category-card.cat-hygiene{--cat:#1E6FD0;}
-  .category-card.cat-cosmetics{--cat:#E0518F;}
-  .category-card.cat-daily{--cat:#F5C400;--cat-text:#3A2F00;}
-  .category-card.cat-health{--cat:#F07818;}
-  .category-card.cat-food{--cat:#D9232E;}
+  .category-card.cat-medicine{--cat:#6FAE89;--cat-bg:#E4F1E9;--cat-text:#245C3D;}
+  .category-card.cat-hygiene{--cat:#7FA3CF;--cat-bg:#E4ECF6;--cat-text:#264C7A;}
+  .category-card.cat-cosmetics{--cat:#D995B3;--cat-bg:#F8E8EF;--cat-text:#8A3A5E;}
+  .category-card.cat-daily{--cat:#D2B95A;--cat-bg:#F8F1D8;--cat-text:#6B5612;}
+  .category-card.cat-health{--cat:#E1A577;--cat-bg:#FAEBDF;--cat-text:#8A4A1C;}
+  .category-card.cat-food{--cat:#D58A8E;--cat-bg:#F7E4E5;--cat-text:#8C2F35;}
 
   .category-card h3{
-    background:var(--cat);
+    background:var(--cat-bg);
+    border-bottom:2px solid var(--cat);
   }
 
   .category-card h3 a{
     display:flex;
     align-items:center;
-    gap:10px;
-    padding:16px 18px;
+    gap:12px;
+    padding:12px 18px;
     color:var(--cat-text);
     font-family:"Zen Maru Gothic",sans-serif;
     font-weight:700;
-    font-size:15px;
+    font-size:16px;
   }
 
+  /* 各カテゴリーのイメージアイコン（線画） */
   .category-card h3 a svg{
-    width:20px;height:20px;
+    width:40px;height:40px;
     stroke:var(--cat-text);
+    fill:none;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
     flex:none;
+  }
+
+  .category-card h3 a svg .tint{
+    fill:var(--cat);
+    fill-opacity:.45;
+    stroke:none;
   }
 
   .category-card > ul{
     padding:16px 18px;
   }
 
+  /* 小分類が最大19件並ぶため、間隔は詰め気味にする */
   .category-card > ul > li + li{
-    margin-top:12px;
-    padding-top:12px;
+    margin-top:8px;
+    padding-top:8px;
     border-top:1px solid var(--line);
   }
 
@@ -606,10 +622,9 @@
     font-size:14px;
     font-weight:700;
     color:var(--black);
-    margin-bottom:2px;
   }
 
-  /* 中カテゴリー → 小カテゴリー（カーソルを合わせると小カテゴリーの一覧を表示） */
+  /* HP小分類 → AJD分類（カーソルを合わせるとAJD分類の一覧を表示。現状は健康食品のみ） */
   .category-card{
     position:relative;
   }
@@ -778,6 +793,44 @@
     .category-grid{grid-template-columns:1fr;}
     .pickup-list{grid-template-columns:repeat(2,1fr);}
   }
+
+  /* ---------- 角丸（PBサイトデザイン要望 11.30「枠：角を丸く」） ---------- */
+
+  :root{
+    --radius:12px;     /* パネル・カードなど大きな枠 */
+    --radius-sm:8px;   /* 入力欄・ボタン・内側の枠 */
+  }
+
+  .search-box,
+  .panel,
+  .pickup-card,
+  .category-card{
+    border-radius:var(--radius);
+  }
+
+  /* 見出しの背景色が角からはみ出さないようにする（カードに overflow:hidden を付けると小分類の一覧が切れるため） */
+  .category-card h3{
+    border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  }
+
+  .header-search,
+  .header-nav a,
+  .search-field,
+  .search-submit,
+  .pickup-image,
+  .sub-cats,
+  .footer-contact{
+    border-radius:var(--radius-sm);
+  }
+
+  .header-search,
+  .search-field{
+    overflow:hidden;
+  }
+
+  .pickup-badge{
+    border-radius:999px;
+  }
 </style>
 </head>
 <body>
@@ -828,7 +881,7 @@
               <option value="医薬品">医薬品</option>
               <option value="衛生用品">衛生用品</option>
               <option value="化粧品">化粧品</option>
-              <option value="日用雑貨">日用品</option>
+              <option value="日用品">日用品</option>
               <option value="健康食品">健康食品</option>
               <option value="食品">食品</option>
             </select>
@@ -881,85 +934,85 @@
     <div class="panel pickup-panel" data-mark="PICK UP">
       <div class="panel-head">
         <h2>ピックアップ</h2>
-        <p>注目の商品をご紹介</p>
+        <p>つらい症状に合わせて選ぶ花粉症の薬</p>
       </div>
 
       <div class="pickup-list">
         <a href="lp.html" class="pickup-card">
           <div class="pickup-image">
             <!--<span class="pickup-ribbon">PICK UP</span>-->
-            <img src="img/image-1786602664559.png" alt="やさしい効き目の風邪薬">
+            <img src="img/4987154554206_883587a.jpg" alt="フェキソフェナジン錠ＡＧ">
           </div>
           <div class="pickup-body">
             <span class="pickup-badge">医薬品</span>
-            <h3>モリピン内服液</h3>
-            <p class="pickup-sub">1瓶（30mL）にカフェイン200mg配合＊ ＊コーヒー...</p>
-            <p class="pickup-qty">30mL×2本</p>
+            <h3>フェキソフェナジン錠ＡＧ</h3>
+            <p class="pickup-sub">1日2回服用。眠くなりにくく、気づきにくい能力ダウンも起こしにくい</p>
+            <p class="pickup-qty">28錠</p>
           </div>
         </a>
 
         <a href="lp.html" class="pickup-card">
           <div class="pickup-image">
             <!--<span class="pickup-ribbon">PICK UP</span>-->
-            <img src="img/image-1786602664559.png" alt="うるおいなめらか 化粧水">
+            <img src="img/4975687016216_1040884a.jpg" alt="ポジナールＥＰ錠">
           </div>
           <div class="pickup-body">
             <span class="pickup-badge">医薬品</span>
-            <h3>ケイヒ末［顆粒］ＧＳ</h3>
-            <p class="pickup-sub">食後血糖の上昇抑制 サプリメントではなく効果効能...</p>
-            <p class="pickup-qty">30包（10日分）</p>
+            <h3>ポジナールＥＰ錠</h3>
+            <p class="pickup-sub">1日1回服用タイプ。効き目が1日続く！</p>
+            <p class="pickup-qty">20錠</p>
           </div>
         </a>
 
         <a href="lp.html" class="pickup-card">
           <div class="pickup-image">
             <!--<span class="pickup-ribbon">PICK UP</span>-->
-            <img src="img/image-1786602664559.png" alt="低刺激 薬用ハンドソープ">
+            <img src="img/4975979309002_1445176a.jpg" alt="ロラタジンＡＧ錠">
           </div>
           <div class="pickup-body">
             <span class="pickup-badge">医薬品</span>
-            <h3>ヒアルロン酸目薬ＴＥＩＫＡ</h3>
-            <p class="pickup-sub">ヒアルロン酸目薬TEIKAは、「目...</p>
-            <p class="pickup-qty">5mL×2本</p>
+            <h3>ロラタジンＡＧ錠</h3>
+            <p class="pickup-sub">1日1回服用タイプ。眠くなりにくく効き目が1日続く！</p>
+            <p class="pickup-qty">30錠</p>
           </div>
         </a>
 
         <a href="lp.html" class="pickup-card">
           <div class="pickup-image">
             <!--<span class="pickup-ribbon">PICK UP</span>-->
-            <img src="img/image-1786602664559.png" alt="毎日飲みたい 野菜ジュース">
+            <img src="img/4987360200881_1679052a.jpg" alt="レチナートＮＬ点鼻薬">
           </div>
           <div class="pickup-body">
-            <span class="pickup-badge">医療衛材</span>
-            <h3>長時間クールアイスまくら 一晩ひんやりタイプ</h3>
-            <p class="pickup-sub">発熱などの寝苦...</p>
-            <p class="pickup-qty">1個</p>
+            <span class="pickup-badge">医薬品</span>
+            <h3>レチナートＮＬ点鼻薬</h3>
+            <p class="pickup-sub">鼻づまりがひどい方に</p>
+            <p class="pickup-qty">30mL</p>
           </div>
         </a>
 
         <a href="lp.html" class="pickup-card">
           <div class="pickup-image">
             <!--<span class="pickup-ribbon">PICK UP</span>-->
-            <img src="img/image-1786602664559.png" alt="続けやすい マルチビタミン">
+            <img src="img/4987154600200_1040960a.jpg" alt="アウゲＡＬ">
           </div>
           <div class="pickup-body">
-            <span class="pickup-badge">食品</span>
-            <h3>アイススラリー</h3>
-            <p class="pickup-sub">104kcal 凍らせて飲む 素早く冷却・塩分補給 スポーツドリンクタイプ</p>
-            <p class="pickup-qty">100g</p>
+            <span class="pickup-badge">医薬品</span>
+            <h3>アウゲＡＬ</h3>
+            <p class="pickup-sub">目のかゆみを抑える</p>
+            <p class="pickup-qty">15mL</p>
           </div>
         </a>
 
         <a href="lp.html" class="pickup-card">
           <div class="pickup-image">
             <!--<span class="pickup-ribbon">PICK UP</span>-->
-            <img src="img/image-1786602664559.png" alt="さらさら仕上がり トリートメント">
+            <img src="img/4987076626661_1862677a.jpg" alt="小青竜湯エキス顆粒">
           </div>
           <div class="pickup-body">
-            <span class="pickup-badge">化粧品</span>
-            <h3>さらさら仕上がり トリートメント</h3>
-            <p class="pickup-sub">Silky Smooth Treatment</p>
-            <p class="pickup-qty">400g</p>
+            <span class="pickup-badge">医薬品</span>
+            <h3>小青竜湯エキス顆粒</h3>
+            <p class="pickup-sub">眠くなりたくない方に。アレルギー性の鼻炎を抑えます</p>
+            <p class="pickup-qty">12包</p>
           </div>
         </a>
       </div>
@@ -976,53 +1029,99 @@
     <div class="category-grid">
       <div class="category-card cat-medicine">
         <h3><a href="search-results-24.html?q=医薬品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-          医薬品（OTC医薬品・調剤）
+          <svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 22 22)"><path class="tint" d="M6 22a6 6 0 0 1 6-6h10v12H12a6 6 0 0 1-6-6Z"/><rect x="6" y="16" width="32" height="12" rx="6"/><path d="M22 16v12"/></g><circle cx="36" cy="36" r="6"/><path d="M31.8 40.2l8.4-8.4"/></svg>
+          医薬品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=内服薬・外用薬"><strong>内服薬・外用薬</strong>風邪薬、胃腸薬、鎮痛剤、目薬</a></li>
-          <li><a href="search-results-24.html?q=医療品・調剤"><strong>医療品・調剤</strong>処方箋に基づく調剤薬品</a></li>
+          <li><a href="search-results-24.html?q=風邪薬・解熱鎮痛薬"><strong>風邪薬・解熱鎮痛薬</strong></a></li>
+          <li><a href="search-results-24.html?q=せき止め・のどの薬"><strong>せき止め・のどの薬</strong></a></li>
+          <li><a href="search-results-24.html?q=鼻炎・アレルギー用薬"><strong>鼻炎・アレルギー用薬</strong></a></li>
+          <li><a href="search-results-24.html?q=酔い止め、眠気覚まし、睡眠改善薬"><strong>酔い止め、眠気覚まし、睡眠改善薬</strong></a></li>
+          <li><a href="search-results-24.html?q=漢方薬・生薬製剤"><strong>漢方薬・生薬製剤</strong></a></li>
+          <li><a href="search-results-24.html?q=ビタミン剤・滋養強壮剤"><strong>ビタミン剤・滋養強壮剤</strong></a></li>
+          <li><a href="search-results-24.html?q=栄養ドリンク（医薬品・医薬部外品）"><strong>栄養ドリンク（医薬品・医薬部外品）</strong></a></li>
+          <li><a href="search-results-24.html?q=胃腸薬・便秘薬"><strong>胃腸薬・便秘薬</strong></a></li>
+          <li><a href="search-results-24.html?q=抗肥満薬・生活習病薬"><strong>抗肥満薬・生活習病薬</strong></a></li>
+          <li><a href="search-results-24.html?q=その他医薬品・医薬部外品"><strong>その他医薬品・医薬部外品</strong></a></li>
+          <li><a href="search-results-24.html?q=口腔・口唇薬"><strong>口腔・口唇薬</strong></a></li>
+          <li><a href="search-results-24.html?q=目薬・眼科用薬"><strong>目薬・眼科用薬</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（ステロイド剤）"><strong>皮膚薬・外用薬（ステロイド剤）</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（非ステロイド剤）"><strong>皮膚薬・外用薬（非ステロイド剤）</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（水虫）"><strong>皮膚薬・外用薬（水虫）</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（消毒）"><strong>皮膚薬・外用薬（消毒）</strong></a></li>
+          <li><a href="search-results-24.html?q=肩こり・腰痛・筋肉痛の薬"><strong>肩こり・腰痛・筋肉痛の薬</strong></a></li>
+          <li><a href="search-results-24.html?q=痔の薬・泌尿器の薬"><strong>痔の薬・泌尿器の薬</strong></a></li>
+          <li><a href="search-results-24.html?q=局方品"><strong>局方品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-hygiene">
         <h3><a href="search-results-24.html?q=衛生用品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M12 18c4-2 8-3 12-3s8 1 12 3v10c-3 5-7 7-12 7s-9-2-12-7Z"/><path d="M12 18c4-2 8-3 12-3s8 1 12 3v10c-3 5-7 7-12 7s-9-2-12-7Z"/><path d="M15 22h18M15 26h18M17 30h14"/><path d="M12 19c-4-1-7 1-7 5s3 6 7 5M36 19c4-1 7 1 7 5s-3 6-7 5"/></svg>
           衛生用品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=衛生材料"><strong>衛生材料</strong>絆創膏、マスク、包帯</a></li>
+          <li><a href="search-results-24.html?q=体温計・計測機器"><strong>体温計・計測機器</strong></a></li>
+          <li><a href="search-results-24.html?q=マスク・感染対策用品"><strong>マスク・感染対策用品</strong></a></li>
+          <li><a href="search-results-24.html?q=ばんそうこう"><strong>ばんそうこう</strong></a></li>
+          <li><a href="search-results-24.html?q=衛生補助用品"><strong>衛生補助用品</strong></a></li>
+          <li><a href="search-results-24.html?q=衛生用品・小物"><strong>衛生用品・小物</strong></a></li>
+          <li><a href="search-results-24.html?q=介護用品"><strong>介護用品</strong></a></li>
+          <li><a href="search-results-24.html?q=包帯・ガーゼ"><strong>包帯・ガーゼ</strong></a></li>
+          <li><a href="search-results-24.html?q=避妊用品"><strong>避妊用品</strong></a></li>
+          <li><a href="search-results-24.html?q=サポーター"><strong>サポーター</strong></a></li>
+          <li><a href="search-results-24.html?q=その他衛生用品"><strong>その他衛生用品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-cosmetics">
         <h3><a href="search-results-24.html?q=化粧品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg>
-          化粧品（コスメ・スキンケア）
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M30 24h12v15a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3Z"/><path d="M5 12c0-4 4-6 10-6s10 2 10 6v13c0 9-4 15-10 15S5 34 5 25Z"/><path d="M9 18c1-1 3-1 4 0M17 18c1-1 3-1 4 0M15 22v4M12 31c2 1.5 4 1.5 6 0"/><rect x="30" y="20" width="12" height="22" rx="3"/><path d="M33 20v-4h6v4M34.5 16v-4h3v4"/></svg>
+          化粧品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=基礎化粧品"><strong>基礎化粧品</strong>化粧水、乳液、美容液、クレンジング</a></li>
-          <li><a href="search-results-24.html?q=メイクアップ"><strong>メイクアップ</strong>口紅、ファンデーション、アイライナー</a></li>
-          <li><a href="search-results-24.html?q=ヘアケア"><strong>ヘアケア</strong>シャンプー、トリートメント、スタイリング剤</a></li>
+          <li><a href="search-results-24.html?q=スキンケア"><strong>スキンケア</strong></a></li>
+          <li><a href="search-results-24.html?q=シートマスク・パック"><strong>シートマスク・パック</strong></a></li>
+          <li><a href="search-results-24.html?q=クレンジング・洗顔"><strong>クレンジング・洗顔</strong></a></li>
+          <li><a href="search-results-24.html?q=ヘアケア・ヘアスタイリング"><strong>ヘアケア・ヘアスタイリング</strong></a></li>
+          <li><a href="search-results-24.html?q=ボディケア"><strong>ボディケア</strong></a></li>
+          <li><a href="search-results-24.html?q=ボディソープ・石けん・ハンドソープ"><strong>ボディソープ・石けん・ハンドソープ</strong></a></li>
+          <li><a href="search-results-24.html?q=入浴剤・バス用品"><strong>入浴剤・バス用品</strong></a></li>
+          <li><a href="search-results-24.html?q=制汗剤・デオドラント"><strong>制汗剤・デオドラント</strong></a></li>
+          <li><a href="search-results-24.html?q=美容小物・化粧雑貨"><strong>美容小物・化粧雑貨</strong></a></li>
+          <li><a href="search-results-24.html?q=メンズ化粧品"><strong>メンズ化粧品</strong></a></li>
+          <li><a href="search-results-24.html?q=ネイルケア・ネイルカラー"><strong>ネイルケア・ネイルカラー</strong></a></li>
+          <li><a href="search-results-24.html?q=その他化粧品"><strong>その他化粧品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-daily">
-        <h3><a href="search-results-24.html?q=日用雑貨">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
-          日用雑貨・トイレタリー
+        <h3><a href="search-results-24.html?q=日用品">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M5 30h38v5a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6Z"/><rect x="5" y="17" width="38" height="24" rx="6"/><rect x="15" y="20" width="18" height="8" rx="4"/><path d="M20 24c-2-5 0-10 4-14 1 3 4 4 6 7 1 2.5 0 4.5-1 7"/></svg>
+          日用品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=家庭用消耗品"><strong>家庭用消耗品</strong>ティッシュペーパー、トイレットペーパー、洗剤</a></li>
-          <li><a href="search-results-24.html?q=オーラルケア"><strong>オーラルケア</strong>歯ブラシ、歯磨き粉、マウスウォッシュ</a></li>
-          <li><a href="search-results-24.html?q=芳香・消臭剤"><strong>芳香・消臭剤</strong>置き型消臭剤、防虫剤</a></li>
+          <li><a href="search-results-24.html?q=オーラルケア（歯みがき粉・マウスウォッシュ・その他）"><strong>オーラルケア（歯みがき粉・マウスウォッシュ・その他）</strong></a></li>
+          <li><a href="search-results-24.html?q=オーラルケア（歯ブラシ・フロス類）"><strong>オーラルケア（歯ブラシ・フロス類）</strong></a></li>
+          <li><a href="search-results-24.html?q=ウェットティッシュ・ペーパータオル"><strong>ウェットティッシュ・ペーパータオル</strong></a></li>
+          <li><a href="search-results-24.html?q=キッチン用品・台所用洗剤"><strong>キッチン用品・台所用洗剤</strong></a></li>
+          <li><a href="search-results-24.html?q=お風呂・トイレ用品"><strong>お風呂・トイレ用品</strong></a></li>
+          <li><a href="search-results-24.html?q=洗濯用洗剤・漂白剤"><strong>洗濯用洗剤・漂白剤</strong></a></li>
+          <li><a href="search-results-24.html?q=住居用洗剤・掃除用品"><strong>住居用洗剤・掃除用品</strong></a></li>
+          <li><a href="search-results-24.html?q=園芸用品"><strong>園芸用品</strong></a></li>
+          <li><a href="search-results-24.html?q=フットケア用品"><strong>フットケア用品</strong></a></li>
+          <li><a href="search-results-24.html?q=ベビー衛生用品"><strong>ベビー衛生用品</strong></a></li>
+          <li><a href="search-results-24.html?q=カイロ"><strong>カイロ</strong></a></li>
+          <li><a href="search-results-24.html?q=その他日用品"><strong>その他日用品</strong></a></li>
+          <li><a href="search-results-24.html?q=電池・家庭用品"><strong>電池・家庭用品</strong></a></li>
+          <li><a href="search-results-24.html?q=防虫・殺虫・除湿用品"><strong>防虫・殺虫・除湿用品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-health">
         <h3><a href="search-results-24.html?q=健康食品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-15 0 10-6 15-15 15Z"/><path d="M5 21c3-3 6-6 11-11"/></svg>
-          健康食品・サプリメント
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M16 20h16l-2.1 19.4a2 2 0 0 1-2 1.6h-7.8a2 2 0 0 1-2-1.6Z"/><path d="M12 10h22l-3.2 30.3A3 3 0 0 1 27.8 43h-7.6a3 3 0 0 1-3-2.7Z"/><path d="M15.8 20h16.4"/><path d="M33 15c1-6 6-9 11-9 0 6-4 10-10 10M34.5 14.5c2.5-3 5-5 7.5-6"/></svg>
+          健康食品
         </a></h3>
         <ul>
           <li class="has-sub">
@@ -1067,12 +1166,15 @@
 
       <div class="category-card cat-food">
         <h3><a href="search-results-24.html?q=食品">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16a8 8 0 0 1-16 0Z"/><path d="M8 10V5a4 4 0 0 1 8 0v5"/></svg>
-          食品・飲料
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M6 22h36l-4 18a3 3 0 0 1-3 2.4H13a3 3 0 0 1-3-2.4Z"/><path d="M6 22h36l-4 18a3 3 0 0 1-3 2.4H13a3 3 0 0 1-3-2.4Z"/><path d="M18 28v8M24 28v8M30 28v8"/><path d="M14 22l6-15a2.5 2.5 0 0 1 4.6 1.9L19.5 22M30 22v-8l2-2V8h4v4l2 2v8M9 22c0-4 2-7 6-8"/></svg>
+          食品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=加工食品"><strong>加工食品</strong>レトルト食品、インスタント麺、調味料</a></li>
-          <li><a href="search-results-24.html?q=日配品・飲料"><strong>日配品・飲料</strong>牛乳、パン、ペットボトル飲料、お菓子・スナック</a></li>
+          <li><a href="search-results-24.html?q=加工食品"><strong>加工食品</strong></a></li>
+          <li><a href="search-results-24.html?q=菓子類・農産珍味"><strong>菓子類・農産珍味</strong></a></li>
+          <li><a href="search-results-24.html?q=飲料"><strong>飲料</strong></a></li>
+          <li><a href="search-results-24.html?q=米類"><strong>米類</strong></a></li>
+          <li><a href="search-results-24.html?q=調味料類"><strong>調味料類</strong></a></li>
         </ul>
       </div>
     </div>

@@ -495,33 +495,6 @@
     color:var(--gray);
   }
 
-  /* ---------- INGREDIENT LIST ---------- */
-
-  .full-ingredients{
-    background:var(--white);
-    padding:64px 0;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-  }
-
-  .full-ingredients h2{
-    font-family:"Zen Maru Gothic",sans-serif;
-    color:var(--black);
-    font-size:20px;
-    font-weight:700;
-  }
-
-  .full-ingredients .box{
-    margin-top:22px;
-    background:var(--white);
-    border:1px solid var(--line);
-    padding:26px 28px;
-    font-size:13.5px;
-    line-height:2;
-    color:var(--gray);
-    letter-spacing:.01em;
-  }
-
   /* ---------- HOW TO USE ---------- */
 
   .howto{
@@ -864,6 +837,32 @@
     0%,100%{transform:translateY(0);}
     50%{transform:translateY(-14px);}
   }
+
+  /* ---------- 角丸（PBサイトデザイン要望 11.30「枠：角を丸く」） ---------- */
+
+  :root{
+    --radius:12px;     /* 動画・画像枠、店舗一覧など大きな枠 */
+    --radius-sm:8px;   /* タブ・カード・ボタンなど */
+  }
+
+  .media-frame,
+  .store-stat,
+  .pref-group{
+    border-radius:var(--radius);
+  }
+
+  /* 中の見出し・区切り線が角からはみ出さないようにする */
+  .pref-group{
+    overflow:hidden;
+  }
+
+  .header-nav a,
+  .hero-copy .meta span,
+  .region-tab,
+  .store-card,
+  .footer-contact{
+    border-radius:var(--radius-sm);
+  }
 </style>
 </head>
 <body>
@@ -972,36 +971,6 @@
   </div>
 </section>-->
 
-<section class="full-ingredients">
-  <div class="wrap">
-    <span class="eyebrow"><h2 style="margin-top:0px;">全成分表示</h2></span>
-    <div class="box">
-      水、ミリスチン酸、グリセリン、ステアリン酸、水酸化K、PEG-150、ラウリン酸、グリチルリチン酸2K、ハマメリス葉エキス、アルニカ花エキス、ローズマリー葉エキス、セリン、ヒアルロン酸Na、ポリクオタニウム-7、加水分解コラーゲン、水溶性コラーゲン、ミツロウ、ステアリン酸グリセリル、BG、EDTA-2Na、香料
-    </div>
-  </div>
-</section>
-
-<section class="full-ingredients">
-  <div class="wrap">
-    <span class="eyebrow">
-    <h2 style="margin-top:0px;">使用方法</h2></span>
-    <div class="box">適量を手にとり、水またはぬるま湯で良く泡立ててから洗い、その後十分に洗い流してください。</div>
-<!--
-    <div class="step-row">
-      <div class="step">
-        <span class="num">1</span>
-        <h3>よく泡立てる</h3>
-        <p>適量を手にとり、水またはぬるま湯で良く泡立てます。</p>
-      </div>
-      <div class="step">
-        <span class="num">2</span>
-        <h3>洗って、洗い流す</h3>
-        <p>ふんわり泡でやさしく洗い、その後十分に洗い流してください。</p>
-      </div>
-    </div>-->
-  </div>
-</section>
-
 <svg style="display:none" aria-hidden="true">
   <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 21s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12Z"/>
@@ -1011,13 +980,13 @@
 
 <section class="stores">
   <div class="wrap">
-    <span class="eyebrow"><h2 style="margin-top:0px;">取り扱いドラッグストア一覧</h2></span>
-    <p class="lead-text">次の AJD（オールジャパンドラッグ）加盟店で取り扱っています。地域タブを選ぶと、取り扱いドラッグストア一覧が開きます。</p>
+    <span class="eyebrow"><h2 style="margin-top:0px;">取り扱い企業一覧</h2></span>
+    <p class="lead-text">次の AJD（オールジャパンドラッグ）加盟企業で取り扱っています。地域タブを選ぶと、取り扱い企業一覧が開きます。</p>
 
     <div class="store-stats">
       <div class="store-stat"><strong>7</strong><span>地域ブロック</span></div>
       <div class="store-stat"><strong>31</strong><span>都道府県</span></div>
-      <div class="store-stat"><strong>89</strong><span>加盟店舗</span></div>
+      <div class="store-stat"><strong>89</strong><span>加盟企業</span></div>
     </div>
 
     <div class="region-tabs" role="tablist">
