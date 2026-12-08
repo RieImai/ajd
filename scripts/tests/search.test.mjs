@@ -59,6 +59,48 @@ test('プルダウンは修正依頼の6つの大分類を表示順に持つ', a
   assert.deepEqual(options, ['医薬品', '衛生用品', '化粧品', '日用品', '健康食品', '食品'])
 })
 
+// index.html のカテゴリー一覧から { HP小分類名: [AJD中分類名, ...] } を取り出す
+async function loadSubCategoryTree() {
+  const html = await readFile(INDEX_PATH, 'utf8')
+  const tree = {}
+  for (const li of html.matchAll(/<li class="has-sub">([\s\S]*?)<\/ul>\s*<\/li>/g)) {
+    const name = li[1].match(/<strong>([^<]+)<\/strong>/)[1]
+    const subs = [...li[1].matchAll(/<ul class="sub-cats">[\s\S]*/g)][0][0]
+    tree[name] = [...subs.matchAll(/q=([^"]+)"/g)].map((m) => m[1])
+  }
+  return tree
+}
+
+test('全カテゴリーの小分類に、中分類（AJD中分類）の一覧が付いている', async () => {
+  const tree = await loadSubCategoryTree()
+  const { linkQueries } = await loadIndexCategories()
+  // 小分類のリンクは、プルダウンの大分類6つ以外で中分類一覧の中にないもの
+  const html = await readFile(INDEX_PATH, 'utf8')
+  const topLevelItems = [...html.matchAll(/<div class="category-card [^"]+">[\s\S]*?<\/h3>\s*<ul>([\s\S]*?)\n {8}<\/ul>/g)]
+  assert.equal(topLevelItems.length, 6)
+  for (const card of topLevelItems) {
+    const plainItems = [...card[1].matchAll(/^ {10}<li>/gm)]
+    assert.equal(plainItems.length, 0, '中分類の一覧が付いていない小分類があります')
+  }
+  assert.ok(Object.keys(tree).length >= 60, `小分類の数が足りません: ${Object.keys(tree).length}`)
+  for (const [name, subs] of Object.entries(tree)) {
+    assert.ok(subs.length > 0, `${name} に中分類がありません`)
+    assert.ok(linkQueries.includes(name))
+  }
+})
+
+test('全商品の中分類（AJD中分類）は、その小分類の中分類一覧に存在する', async () => {
+  const products = await loadProducts()
+  const tree = await loadSubCategoryTree()
+  for (const p of products) {
+    assert.ok(p.cats[2], `${p.name} に中分類がありません`)
+    assert.ok(
+      (tree[p.cats[1]] || []).includes(p.cats[2]),
+      `${p.name} の中分類「${p.cats[2]}」が小分類「${p.cats[1]}」の一覧にありません`,
+    )
+  }
+})
+
 test('全商品の大分類はプルダウンの値、小分類はカテゴリー一覧のリンクに存在する', async () => {
   const products = await loadProducts()
   const { options, linkQueries } = await loadIndexCategories()
