@@ -584,9 +584,10 @@
     padding:16px 18px;
   }
 
+  /* 小分類が最大19件並ぶため、間隔は詰め気味にする */
   .category-card > ul > li + li{
-    margin-top:12px;
-    padding-top:12px;
+    margin-top:8px;
+    padding-top:8px;
     border-top:1px solid var(--line);
   }
 
@@ -606,10 +607,9 @@
     font-size:14px;
     font-weight:700;
     color:var(--black);
-    margin-bottom:2px;
   }
 
-  /* 中カテゴリー → 小カテゴリー（カーソルを合わせると小カテゴリーの一覧を表示） */
+  /* HP小分類 → AJD分類（カーソルを合わせるとAJD分類の一覧を表示。現状は健康食品のみ） */
   .category-card{
     position:relative;
   }
@@ -828,7 +828,7 @@
               <option value="医薬品">医薬品</option>
               <option value="衛生用品">衛生用品</option>
               <option value="化粧品">化粧品</option>
-              <option value="日用雑貨">日用品</option>
+              <option value="日用品">日用品</option>
               <option value="健康食品">健康食品</option>
               <option value="食品">食品</option>
             </select>
@@ -977,11 +977,28 @@
       <div class="category-card cat-medicine">
         <h3><a href="search-results-24.html?q=医薬品">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-          医薬品（OTC医薬品・調剤）
+          医薬品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=内服薬・外用薬"><strong>内服薬・外用薬</strong>風邪薬、胃腸薬、鎮痛剤、目薬</a></li>
-          <li><a href="search-results-24.html?q=医療品・調剤"><strong>医療品・調剤</strong>処方箋に基づく調剤薬品</a></li>
+          <li><a href="search-results-24.html?q=風邪薬・解熱鎮痛薬"><strong>風邪薬・解熱鎮痛薬</strong></a></li>
+          <li><a href="search-results-24.html?q=せき止め・のどの薬"><strong>せき止め・のどの薬</strong></a></li>
+          <li><a href="search-results-24.html?q=鼻炎・アレルギー用薬"><strong>鼻炎・アレルギー用薬</strong></a></li>
+          <li><a href="search-results-24.html?q=酔い止め、眠気覚まし、睡眠改善薬"><strong>酔い止め、眠気覚まし、睡眠改善薬</strong></a></li>
+          <li><a href="search-results-24.html?q=漢方薬・生薬製剤"><strong>漢方薬・生薬製剤</strong></a></li>
+          <li><a href="search-results-24.html?q=ビタミン剤・滋養強壮剤"><strong>ビタミン剤・滋養強壮剤</strong></a></li>
+          <li><a href="search-results-24.html?q=栄養ドリンク（医薬品・医薬部外品）"><strong>栄養ドリンク（医薬品・医薬部外品）</strong></a></li>
+          <li><a href="search-results-24.html?q=胃腸薬・便秘薬"><strong>胃腸薬・便秘薬</strong></a></li>
+          <li><a href="search-results-24.html?q=抗肥満薬・生活習病薬"><strong>抗肥満薬・生活習病薬</strong></a></li>
+          <li><a href="search-results-24.html?q=その他医薬品・医薬部外品"><strong>その他医薬品・医薬部外品</strong></a></li>
+          <li><a href="search-results-24.html?q=口腔・口唇薬"><strong>口腔・口唇薬</strong></a></li>
+          <li><a href="search-results-24.html?q=目薬・眼科用薬"><strong>目薬・眼科用薬</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（ステロイド剤）"><strong>皮膚薬・外用薬（ステロイド剤）</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（非ステロイド剤）"><strong>皮膚薬・外用薬（非ステロイド剤）</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（水虫）"><strong>皮膚薬・外用薬（水虫）</strong></a></li>
+          <li><a href="search-results-24.html?q=皮膚薬・外用薬（消毒）"><strong>皮膚薬・外用薬（消毒）</strong></a></li>
+          <li><a href="search-results-24.html?q=肩こり・腰痛・筋肉痛の薬"><strong>肩こり・腰痛・筋肉痛の薬</strong></a></li>
+          <li><a href="search-results-24.html?q=痔の薬・泌尿器の薬"><strong>痔の薬・泌尿器の薬</strong></a></li>
+          <li><a href="search-results-24.html?q=局方品"><strong>局方品</strong></a></li>
         </ul>
       </div>
 
@@ -991,38 +1008,67 @@
           衛生用品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=衛生材料"><strong>衛生材料</strong>絆創膏、マスク、包帯</a></li>
+          <li><a href="search-results-24.html?q=体温計・計測機器"><strong>体温計・計測機器</strong></a></li>
+          <li><a href="search-results-24.html?q=マスク・感染対策用品"><strong>マスク・感染対策用品</strong></a></li>
+          <li><a href="search-results-24.html?q=ばんそうこう"><strong>ばんそうこう</strong></a></li>
+          <li><a href="search-results-24.html?q=衛生補助用品"><strong>衛生補助用品</strong></a></li>
+          <li><a href="search-results-24.html?q=衛生用品・小物"><strong>衛生用品・小物</strong></a></li>
+          <li><a href="search-results-24.html?q=介護用品"><strong>介護用品</strong></a></li>
+          <li><a href="search-results-24.html?q=包帯・ガーゼ"><strong>包帯・ガーゼ</strong></a></li>
+          <li><a href="search-results-24.html?q=避妊用品"><strong>避妊用品</strong></a></li>
+          <li><a href="search-results-24.html?q=サポーター"><strong>サポーター</strong></a></li>
+          <li><a href="search-results-24.html?q=その他衛生用品"><strong>その他衛生用品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-cosmetics">
         <h3><a href="search-results-24.html?q=化粧品">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg>
-          化粧品（コスメ・スキンケア）
+          化粧品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=基礎化粧品"><strong>基礎化粧品</strong>化粧水、乳液、美容液、クレンジング</a></li>
-          <li><a href="search-results-24.html?q=メイクアップ"><strong>メイクアップ</strong>口紅、ファンデーション、アイライナー</a></li>
-          <li><a href="search-results-24.html?q=ヘアケア"><strong>ヘアケア</strong>シャンプー、トリートメント、スタイリング剤</a></li>
+          <li><a href="search-results-24.html?q=スキンケア"><strong>スキンケア</strong></a></li>
+          <li><a href="search-results-24.html?q=シートマスク・パック"><strong>シートマスク・パック</strong></a></li>
+          <li><a href="search-results-24.html?q=クレンジング・洗顔"><strong>クレンジング・洗顔</strong></a></li>
+          <li><a href="search-results-24.html?q=ヘアケア・ヘアスタイリング"><strong>ヘアケア・ヘアスタイリング</strong></a></li>
+          <li><a href="search-results-24.html?q=ボディケア"><strong>ボディケア</strong></a></li>
+          <li><a href="search-results-24.html?q=ボディソープ・石けん・ハンドソープ"><strong>ボディソープ・石けん・ハンドソープ</strong></a></li>
+          <li><a href="search-results-24.html?q=入浴剤・バス用品"><strong>入浴剤・バス用品</strong></a></li>
+          <li><a href="search-results-24.html?q=制汗剤・デオドラント"><strong>制汗剤・デオドラント</strong></a></li>
+          <li><a href="search-results-24.html?q=美容小物・化粧雑貨"><strong>美容小物・化粧雑貨</strong></a></li>
+          <li><a href="search-results-24.html?q=メンズ化粧品"><strong>メンズ化粧品</strong></a></li>
+          <li><a href="search-results-24.html?q=ネイルケア・ネイルカラー"><strong>ネイルケア・ネイルカラー</strong></a></li>
+          <li><a href="search-results-24.html?q=その他化粧品"><strong>その他化粧品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-daily">
-        <h3><a href="search-results-24.html?q=日用雑貨">
+        <h3><a href="search-results-24.html?q=日用品">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
-          日用雑貨・トイレタリー
+          日用品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=家庭用消耗品"><strong>家庭用消耗品</strong>ティッシュペーパー、トイレットペーパー、洗剤</a></li>
-          <li><a href="search-results-24.html?q=オーラルケア"><strong>オーラルケア</strong>歯ブラシ、歯磨き粉、マウスウォッシュ</a></li>
-          <li><a href="search-results-24.html?q=芳香・消臭剤"><strong>芳香・消臭剤</strong>置き型消臭剤、防虫剤</a></li>
+          <li><a href="search-results-24.html?q=オーラルケア（歯みがき粉・マウスウォッシュ・その他）"><strong>オーラルケア（歯みがき粉・マウスウォッシュ・その他）</strong></a></li>
+          <li><a href="search-results-24.html?q=オーラルケア（歯ブラシ・フロス類）"><strong>オーラルケア（歯ブラシ・フロス類）</strong></a></li>
+          <li><a href="search-results-24.html?q=ウェットティッシュ・ペーパータオル"><strong>ウェットティッシュ・ペーパータオル</strong></a></li>
+          <li><a href="search-results-24.html?q=キッチン用品・台所用洗剤"><strong>キッチン用品・台所用洗剤</strong></a></li>
+          <li><a href="search-results-24.html?q=お風呂・トイレ用品"><strong>お風呂・トイレ用品</strong></a></li>
+          <li><a href="search-results-24.html?q=洗濯用洗剤・漂白剤"><strong>洗濯用洗剤・漂白剤</strong></a></li>
+          <li><a href="search-results-24.html?q=住居用洗剤・掃除用品"><strong>住居用洗剤・掃除用品</strong></a></li>
+          <li><a href="search-results-24.html?q=園芸用品"><strong>園芸用品</strong></a></li>
+          <li><a href="search-results-24.html?q=フットケア用品"><strong>フットケア用品</strong></a></li>
+          <li><a href="search-results-24.html?q=ベビー衛生用品"><strong>ベビー衛生用品</strong></a></li>
+          <li><a href="search-results-24.html?q=カイロ"><strong>カイロ</strong></a></li>
+          <li><a href="search-results-24.html?q=その他日用品"><strong>その他日用品</strong></a></li>
+          <li><a href="search-results-24.html?q=電池・家庭用品"><strong>電池・家庭用品</strong></a></li>
+          <li><a href="search-results-24.html?q=防虫・殺虫・除湿用品"><strong>防虫・殺虫・除湿用品</strong></a></li>
         </ul>
       </div>
 
       <div class="category-card cat-health">
         <h3><a href="search-results-24.html?q=健康食品">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-15 0 10-6 15-15 15Z"/><path d="M5 21c3-3 6-6 11-11"/></svg>
-          健康食品・サプリメント
+          健康食品
         </a></h3>
         <ul>
           <li class="has-sub">
@@ -1068,11 +1114,14 @@
       <div class="category-card cat-food">
         <h3><a href="search-results-24.html?q=食品">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16a8 8 0 0 1-16 0Z"/><path d="M8 10V5a4 4 0 0 1 8 0v5"/></svg>
-          食品・飲料
+          食品
         </a></h3>
         <ul>
-          <li><a href="search-results-24.html?q=加工食品"><strong>加工食品</strong>レトルト食品、インスタント麺、調味料</a></li>
-          <li><a href="search-results-24.html?q=日配品・飲料"><strong>日配品・飲料</strong>牛乳、パン、ペットボトル飲料、お菓子・スナック</a></li>
+          <li><a href="search-results-24.html?q=加工食品"><strong>加工食品</strong></a></li>
+          <li><a href="search-results-24.html?q=菓子類・農産珍味"><strong>菓子類・農産珍味</strong></a></li>
+          <li><a href="search-results-24.html?q=飲料"><strong>飲料</strong></a></li>
+          <li><a href="search-results-24.html?q=米類"><strong>米類</strong></a></li>
+          <li><a href="search-results-24.html?q=調味料類"><strong>調味料類</strong></a></li>
         </ul>
       </div>
     </div>

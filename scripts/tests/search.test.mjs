@@ -30,8 +30,43 @@ const tea = {
 }
 const detergent = {
   name: 'ボールタイプの衣料用洗剤', badge: '衣料用洗剤', sub: '洗濯機にポイっと入れるだけ',
-  cats: ['日用雑貨', '家庭用消耗品'], jan: '4573674009793',
+  cats: ['日用品', '洗濯用洗剤・漂白剤'], jan: '4573674009793',
 }
+
+// ---- 商品データとトップページ（index.html）のカテゴリーの整合 ----
+
+const INDEX_PATH = path.join(__dirname, '..', '..', 'index.html')
+
+async function loadProducts() {
+  const html = await readFile(HTML_PATH, 'utf8')
+  const m = html.match(/const products = (\[[\s\S]*?\n {2}\]);/)
+  assert.ok(m, 'search-results.html に products 配列が見つかりません')
+  return new Function('PLACEHOLDER_IMG', 'return ' + m[1])('placeholder.png')
+}
+
+async function loadIndexCategories() {
+  const html = await readFile(INDEX_PATH, 'utf8')
+  const select = html.match(/<select id="searchCat"[\s\S]*?<\/select>/)
+  assert.ok(select, 'index.html にカテゴリー検索のプルダウンがありません')
+  const options = [...select[0].matchAll(/<option value="([^"]+)">/g)].map((m) => m[1])
+  const grid = html.match(/<div class="category-grid">[\s\S]*?<\/section>/)
+  const linkQueries = [...grid[0].matchAll(/href="search-results-24\.html\?q=([^"]+)"/g)].map((m) => m[1])
+  return { options, linkQueries }
+}
+
+test('プルダウンは修正依頼の6つの大分類を表示順に持つ', async () => {
+  const { options } = await loadIndexCategories()
+  assert.deepEqual(options, ['医薬品', '衛生用品', '化粧品', '日用品', '健康食品', '食品'])
+})
+
+test('全商品の大分類はプルダウンの値、小分類はカテゴリー一覧のリンクに存在する', async () => {
+  const products = await loadProducts()
+  const { options, linkQueries } = await loadIndexCategories()
+  for (const p of products) {
+    assert.ok(options.includes(p.cats[0]), `${p.name} の大分類「${p.cats[0]}」がプルダウンにありません`)
+    assert.ok(linkQueries.includes(p.cats[1]), `${p.name} の小分類「${p.cats[1]}」がカテゴリー一覧にありません`)
+  }
+})
 
 test('条件なしは全件一致', async () => {
   const { matchesProduct } = await loadSearchLogic()
@@ -57,8 +92,8 @@ test('キーワードは中分類名・小分類名にも一致する', async ()
   const { matchesProduct } = await loadSearchLogic()
   // 「茶葉類」は商品名・説明には無く、小分類名にだけある
   assert.equal(matchesProduct(tea, { q: '茶葉類' }), true)
-  // 「家庭用消耗品」は中分類名にだけある
-  assert.equal(matchesProduct(detergent, { q: '消耗品' }), true)
+  // 「漂白剤」は分類名「洗濯用洗剤・漂白剤」にだけある
+  assert.equal(matchesProduct(detergent, { q: '漂白剤' }), true)
   assert.equal(matchesProduct(supplement, { q: '茶葉類' }), false)
 })
 
