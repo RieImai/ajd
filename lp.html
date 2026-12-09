@@ -495,6 +495,31 @@
     color:var(--gray);
   }
 
+  /* ---------- INGREDIENT LIST ---------- */
+
+  .full-ingredients{
+    background:var(--white);
+    padding:64px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  .full-ingredients h2{
+    font-family:"Zen Maru Gothic",sans-serif;
+    color:var(--black);
+    font-size:20px;
+    font-weight:700;
+  }
+
+  /* 文言は枠で囲まず、そのまま表示する */
+  .full-ingredients .box{
+    margin-top:22px;
+    font-size:13.5px;
+    line-height:2;
+    color:var(--gray);
+    letter-spacing:.01em;
+  }
+
   /* ---------- HOW TO USE ---------- */
 
   .howto{
@@ -728,6 +753,13 @@
     display:grid;
     grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
     gap:10px;
+  }
+
+  /* 取り扱い企業が無い都道府県の表示 */
+  .store-empty{
+    margin:0;
+    font-size:13px;
+    color:var(--gray);
   }
 
   .store-card{
@@ -971,6 +1003,22 @@
   </div>
 </section>-->
 
+<section class="full-ingredients">
+  <div class="wrap">
+    <span class="eyebrow"><h2 style="margin-top:0px;">全成分表示</h2></span>
+    <div class="box">
+      水、ミリスチン酸、グリセリン、ステアリン酸、水酸化K、PEG-150、ラウリン酸、グリチルリチン酸2K、ハマメリス葉エキス、アルニカ花エキス、ローズマリー葉エキス、セリン、ヒアルロン酸Na、ポリクオタニウム-7、加水分解コラーゲン、水溶性コラーゲン、ミツロウ、ステアリン酸グリセリル、BG、EDTA-2Na、香料
+    </div>
+  </div>
+</section>
+
+<section class="full-ingredients">
+  <div class="wrap">
+    <span class="eyebrow"><h2 style="margin-top:0px;">使用方法</h2></span>
+    <div class="box">適量を手にとり、水またはぬるま湯で良く泡立ててから洗い、その後十分に洗い流してください。</div>
+  </div>
+</section>
+
 <svg style="display:none" aria-hidden="true">
   <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 21s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12Z"/>
@@ -985,18 +1033,18 @@
 
     <div class="store-stats">
       <div class="store-stat"><strong>7</strong><span>地域ブロック</span></div>
-      <div class="store-stat"><strong>31</strong><span>都道府県</span></div>
-      <div class="store-stat"><strong>89</strong><span>加盟企業</span></div>
+      <div class="store-stat"><strong>30</strong><span>都道府県</span></div>
+      <div class="store-stat"><strong>82</strong><span>加盟企業</span></div>
     </div>
 
     <div class="region-tabs" role="tablist">
       <button type="button" class="region-tab active" data-region="1">北海道<span>3</span></button>
-      <button type="button" class="region-tab" data-region="2">東北<span>11</span></button>
-      <button type="button" class="region-tab" data-region="3">関東・甲信越<span>31</span></button>
+      <button type="button" class="region-tab" data-region="2">東北<span>10</span></button>
+      <button type="button" class="region-tab" data-region="3">関東・甲信越<span>28</span></button>
       <button type="button" class="region-tab" data-region="4">中部・北陸<span>6</span></button>
       <button type="button" class="region-tab" data-region="5">近畿<span>20</span></button>
       <button type="button" class="region-tab" data-region="6">中四国<span>3</span></button>
-      <button type="button" class="region-tab" data-region="7">九州・沖縄<span>15</span></button>
+      <button type="button" class="region-tab" data-region="7">九州・沖縄<span>12</span></button>
     </div>
 
     <div class="region-panel" data-region-panel="1">
@@ -1031,13 +1079,12 @@
       </div>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="true">
-          <span class="pref-toggle-left"><span class="pref-name-text">宮城県</span><span class="pref-count">3件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">宮城県</span><span class="pref-count">2件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body" hidden>
           <div class="store-list">
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（有）星薬局</span><span class="store-card-addr">石巻市あけぼの</span></span></div>
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（有）鈴木薬品商事</span><span class="store-card-addr">登米市迫町</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）ヨネキ十字堂</span><span class="store-card-addr">大崎市古川大宮</span></span></div>
           </div>
         </div>
@@ -1104,24 +1151,21 @@
       </div>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="false">
-          <span class="pref-toggle-left"><span class="pref-name-text">群馬県</span><span class="pref-count">1件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">群馬県</span><span class="pref-count">0件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body" hidden>
-          <div class="store-list">
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）クスリのマルエ</span><span class="store-card-addr">前橋市樋越町</span></span></div>
-          </div>
+          <p class="store-empty">現在、取り扱い企業はありません。</p>
         </div>
       </div>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="false">
-          <span class="pref-toggle-left"><span class="pref-name-text">埼玉県</span><span class="pref-count">4件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">埼玉県</span><span class="pref-count">3件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body" hidden>
           <div class="store-list">
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）遠藤薬局</span><span class="store-card-addr">久喜市久喜東</span></span></div>
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）トミオカ薬局</span><span class="store-card-addr">熊谷市鎌倉町</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）エフケイ</span><span class="store-card-addr">富士見市羽沢</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）ウィーズ</span><span class="store-card-addr">北葛飾郡松伏町</span></span></div>
           </div>
@@ -1143,7 +1187,7 @@
       </div>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="false">
-          <span class="pref-toggle-left"><span class="pref-name-text">東京都</span><span class="pref-count">12件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">東京都</span><span class="pref-count">11件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body" hidden>
@@ -1156,7 +1200,6 @@
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（有）野方薬局</span><span class="store-card-addr">中野区野方</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）キク薬局</span><span class="store-card-addr">大田区山王</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）くすりのダイイチ</span><span class="store-card-addr">西東京市東町</span></span></div>
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">ユニバーサルドラッグ（株）</span><span class="store-card-addr">北区中里</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）なの花東日本</span><span class="store-card-addr">港区虎ノ門</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）ミサワ薬局</span><span class="store-card-addr">葛飾区青戸</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">総合メディカル（株）</span><span class="store-card-addr">千代田区大手町</span></span></div>
@@ -1354,7 +1397,7 @@
     <div class="region-panel" data-region-panel="7" hidden>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="true">
-          <span class="pref-toggle-left"><span class="pref-name-text">福岡県</span><span class="pref-count">5件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">福岡県</span><span class="pref-count">4件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body">
@@ -1363,7 +1406,6 @@
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）大賀薬局</span><span class="store-card-addr">福岡市博多区</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）タイヨードー薬局</span><span class="store-card-addr">久留米市東町</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）コスモス薬品</span><span class="store-card-addr">福岡市博多区</span></span></div>
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）新生堂薬局</span><span class="store-card-addr">福岡市南区</span></span></div>
           </div>
         </div>
       </div>
@@ -1383,14 +1425,13 @@
       </div>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="false">
-          <span class="pref-toggle-left"><span class="pref-name-text">熊本県</span><span class="pref-count">3件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">熊本県</span><span class="pref-count">2件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body" hidden>
           <div class="store-list">
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）同仁堂</span><span class="store-card-addr">熊本市中央区</span></span></div>
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）下川薬局</span><span class="store-card-addr">熊本市中央区</span></span></div>
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">マルセイドラッグ（株）</span><span class="store-card-addr">熊本市中央区</span></span></div>
           </div>
         </div>
       </div>
@@ -1407,13 +1448,12 @@
       </div>
       <div class="pref-group">
         <button type="button" class="pref-toggle" aria-expanded="false">
-          <span class="pref-toggle-left"><span class="pref-name-text">沖縄県</span><span class="pref-count">2件</span></span>
+          <span class="pref-toggle-left"><span class="pref-name-text">沖縄県</span><span class="pref-count">1件</span></span>
           <span class="pref-caret">+</span>
         </button>
         <div class="pref-body" hidden>
           <div class="store-list">
             <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">沖縄サンキュウドラッグ協同組合</span><span class="store-card-addr">宜野湾市野嵩</span></span></div>
-            <div class="store-card"><svg class="store-icon"><use href="#icon-pin"/></svg><span class="store-card-text"><span class="store-card-name">（株）ふく薬品</span><span class="store-card-addr">那覇市久茂地</span></span></div>
           </div>
         </div>
       </div>
